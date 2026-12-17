@@ -500,7 +500,7 @@
         <div class="brand-row">
           <div>
             <h1 class="app-title">Digital Skills Quiz – Thử thách kỹ năng số</h1>
-            <p class="app-subtitle">10 câu trắc nghiệm về CNTT, AI có trách nhiệm, kiểm chứng nguồn và an toàn dữ liệu.</p>
+            <p class="app-subtitle">20 câu trắc nghiệm về CNTT, AI có trách nhiệm, kiểm chứng nguồn và an toàn dữ liệu.</p>
           </div>
           <span class="badge" id="modeBadge">Dữ liệu minh họa cục bộ</span>
         </div>
@@ -512,11 +512,11 @@
         <div class="status-bar" aria-live="polite">
           <div class="stat-box">
             <span class="stat-label">Tiến độ</span>
-            <span class="stat-value" id="progressText">Câu 1 / 10</span>
+            <span class="stat-value" id="progressText">Câu 1 / 20</span>
           </div>
           <div class="stat-box">
             <span class="stat-label">Điểm hiện tại</span>
-            <span class="stat-value" id="scoreText">0 / 10</span>
+            <span class="stat-value" id="scoreText">0 / 20</span>
           </div>
           <div class="stat-box">
             <span class="stat-label">Trạng thái</span>
@@ -524,7 +524,7 @@
           </div>
         </div>
 
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progressBar">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" id="progressBar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
 
@@ -552,7 +552,7 @@
         <div class="result-panel">
           <span class="badge">Hoàn thành bài trắc nghiệm</span>
           <h2 id="resultHeading" class="app-title" style="margin-top: 12px;">Kết quả của bạn</h2>
-          <div class="result-score" id="finalScoreText">0 / 10</div>
+          <div class="result-score" id="finalScoreText">0 / 20</div>
           <p class="result-message" id="resultMessage"></p>
           <button type="button" class="btn btn-primary" id="restartBtnResult">Chơi lại từ đầu</button>
         </div>
@@ -574,7 +574,7 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "digital_skills_quiz_v1";
+      const STORAGE_KEY = "digital_skills_quiz_v2";
 
       const QUESTIONS = [
         {
@@ -696,6 +696,126 @@
           ],
           correctIndex: 1,
           explanation: "Sử dụng AI có trách nhiệm đòi hỏi sự minh bạch về mức độ hỗ trợ và con người luôn giữ vai trò kiểm duyệt, chịu trách nhiệm về sản phẩm cuối."
+        },
+        {
+          topic: "An toàn dữ liệu",
+          question: "Nguyên tắc sao lưu dữ liệu '3-2-1' khuyến nghị điều gì để bảo vệ tệp quan trọng?",
+          options: [
+            "Lưu 3 tệp khác nhau trong cùng một thư mục trên máy tính",
+            "Giữ 3 bản sao dữ liệu, trên 2 loại phương tiện lưu trữ khác nhau, trong đó có 1 bản lưu ở nơi khác (ngoài máy hiện tại)",
+            "Chỉ sao lưu dữ liệu 1 lần duy nhất mỗi năm",
+            "Xóa bản gốc ngay sau khi chép sang USB"
+          ],
+          correctIndex: 1,
+          explanation: "Quy tắc 3-2-1 giúp dữ liệu an toàn ngay cả khi ổ cứng hỏng, máy bị nhiễm mã độc tống tiền (ransomware) hoặc gặp sự cố mất mát thiết bị."
+        },
+        {
+          topic: "Kiến thức CNTT",
+          question: "Biểu tượng ổ khóa và tiền tố 'https://' trên thanh địa chỉ trình duyệt cho biết điều gì?",
+          options: [
+            "Trang web đó chắc chắn 100% không phải trang lừa đảo",
+            "Kết nối giữa trình duyệt của bạn và trang web đang được mã hóa (TLS/SSL)",
+            "Máy tính của bạn đã được miễn nhiễm với mọi virus",
+            "Trang web thuộc quyền sở hữu của cơ quan nhà nước"
+          ],
+          correctIndex: 1,
+          explanation: "HTTPS giúp mã hóa đường truyền để người khác khó nghe lén dữ liệu, nhưng cả trang lừa đảo cũng có thể dùng HTTPS nên vẫn cần kiểm tra kỹ tên miền."
+        },
+        {
+          topic: "An toàn dữ liệu",
+          question: "Trước khi thanh lý, cho mượn dài hạn hoặc bán lại điện thoại/máy tính cũ, bạn nên làm gì trước tiên?",
+          options: [
+            "Chỉ cần gỡ các ứng dụng mạng xã hội khỏi màn hình chính",
+            "Sao lưu dữ liệu cần thiết, đăng xuất toàn bộ tài khoản và khôi phục cài đặt gốc (xóa sạch dữ liệu)",
+            "Đổi hình nền về mặc định là đủ an toàn",
+            "Giữ nguyên tài khoản để người mua dùng tiếp"
+          ],
+          correctIndex: 1,
+          explanation: "Gỡ ứng dụng hoặc xóa tệp thông thường không xóa hết dữ liệu nhạy cảm. Cần sao lưu, đăng xuất và khôi phục cài đặt gốc để tránh lộ thông tin."
+        },
+        {
+          topic: "Kiến thức CNTT",
+          question: "Khi cài đặt một ứng dụng đèn pin miễn phí trên điện thoại nhưng nó yêu cầu quyền truy cập Danh bạ, Tin nhắn và Micro, bạn nên làm gì?",
+          options: [
+            "Cấp toàn bộ quyền cho nhanh để dùng ngay",
+            "Từ chối hoặc gỡ cài đặt vì ứng dụng yêu cầu quyền vượt quá chức năng cần thiết",
+            "Khởi động lại điện thoại rồi cấp quyền lại",
+            "Chia sẻ ứng dụng đó cho bạn bè cùng cài"
+          ],
+          correctIndex: 1,
+          explanation: "Nguyên tắc quyền tối thiểu giúp hạn chế rủi ro rò rỉ dữ liệu. Ứng dụng đơn giản không cần truy cập thông tin cá nhân nhạy cảm."
+        },
+        {
+          topic: "AI có trách nhiệm",
+          question: "Hiện tượng 'thiên lệch thuật toán' (AI bias) có thể xảy ra vì lý do chính nào dưới đây?",
+          options: [
+            "Do máy tính thiếu bộ nhớ RAM khi mở trình duyệt",
+            "Do dữ liệu huấn luyện thiếu đa dạng hoặc phản ánh định kiến sẵn có trong xã hội",
+            "Do người dùng bật chế độ nền tối (dark mode)",
+            "Do kết nối Wi-Fi bị chậm"
+          ],
+          correctIndex: 1,
+          explanation: "Nếu dữ liệu dùng để huấn luyện AI bị mất cân đối hoặc chứa định kiến, kết quả AI đưa ra cũng có thể thiếu công bằng hoặc sai lệch."
+        },
+        {
+          topic: "AI có trách nhiệm",
+          question: "Bạn thấy một đoạn video có khuôn mặt và giọng nói giống hệt người nổi tiếng kêu gọi chuyển tiền đầu tư khẩn cấp. Dấu hiệu nào cảnh báo nguy cơ Deepfake/lừa đảo?",
+          options: [
+            "Video có chất lượng hình ảnh rõ nét",
+            "Nội dung thúc giục chuyển tiền gấp, khẩu hình hoặc ánh mắt hơi thiếu tự nhiên và chưa được kênh chính thức nào xác nhận",
+            "Video được đăng vào buổi sáng",
+            "Video có phụ đề tiếng Việt"
+          ],
+          correctIndex: 1,
+          explanation: "Công nghệ AI có thể giả mạo khuôn mặt và giọng nói (deepfake). Luôn xác minh qua kênh liên lạc chính thức trước khi tin hoặc giao dịch."
+        },
+        {
+          topic: "Kiểm chứng nguồn",
+          question: "Khi đánh giá một biểu đồ thống kê lan truyền trên mạng xã hội, chi tiết nào dễ bị lợi dụng để gây hiểu lầm nhất?",
+          options: [
+            "Ghi rõ nguồn số liệu và năm khảo sát",
+            "Cắt xén trục tung (không bắt đầu từ 0) hoặc dùng tỷ lệ khung hình gây phóng đại sự chênh lệch",
+            "Sử dụng màu sắc dễ nhìn cho người mù màu",
+            "Đặt tiêu đề ngắn gọn, khách quan"
+          ],
+          correctIndex: 1,
+          explanation: "Thay đổi mốc trục tung hoặc chọn khoảng thời gian thuận lợi (cherry-picking) có thể khiến số liệu bình thường trông như tăng/giảm đột biến."
+        },
+        {
+          topic: "Kiểm chứng nguồn",
+          question: "Trong kỹ thuật đọc kiểm chứng thông tin (Lateral Reading – đọc ngang), người đọc nên làm gì khi gặp một trang web lạ?",
+          options: [
+            "Chỉ đọc đi đọc lại phần 'Giới thiệu' trên chính trang web đó",
+            "Mở thêm các thẻ (tab) mới để tìm kiếm xem các nguồn độc lập, uy tín khác đánh giá thế nào về trang web và thông tin đó",
+            "Tăng kích thước chữ để đọc kỹ hơn từ đầu đến cuối",
+            "Chỉ dựa vào giao diện đẹp mắt của trang web"
+          ],
+          correctIndex: 1,
+          explanation: "Đọc ngang giúp bạn không bị thuyết phục bởi giao diện chuyên nghiệp hay tự giới thiệu của một trang lạ bằng cách đối chiếu chéo từ bên ngoài."
+        },
+        {
+          topic: "An toàn dữ liệu",
+          question: "Lợi ích chính của việc sử dụng trình quản lý mật khẩu (Password Manager) uy tín là gì?",
+          options: [
+            "Cho phép dùng chung một mật khẩu '123456' cho mọi tài khoản",
+            "Giúp tạo và lưu trữ mật khẩu dài, mạnh, khác nhau cho từng tài khoản mà bạn không phải tự nhớ hết",
+            "Tự động xóa tài khoản mạng xã hội khi bạn đi ngủ",
+            "Thay thế hoàn toàn nhu cầu cập nhật phần mềm"
+          ],
+          correctIndex: 1,
+          explanation: "Dùng mật khẩu riêng biệt cho mỗi tài khoản giúp ngăn hiệu ứng 'dây chuyền' khi một dịch vụ bị lộ dữ liệu; trình quản lý mật khẩu giúp thực hiện điều này dễ dàng."
+        },
+        {
+          topic: "Kiến thức CNTT",
+          question: "Khi chia sẻ một đường dẫn tài liệu (như trên dịch vụ lưu trữ đám mây) cho cả lớp đọc tham khảo, thiết lập quyền nào là hợp lý nhất?",
+          options: [
+            "Cho phép bất kỳ ai có đường dẫn đều có quyền chỉnh sửa và xóa tệp",
+            "Chỉ cấp quyền 'Xem' (Viewer) cho người cần đọc, thay vì quyền 'Chỉnh sửa' (Editor)",
+            "Đăng công khai mật khẩu tài khoản lưu trữ của bạn lên nhóm",
+            "Không kiểm tra lại quyền truy cập trước khi gửi"
+          ],
+          correctIndex: 1,
+          explanation: "Cấp đúng quyền cần thiết ('Xem' thay vì 'Chỉnh sửa') giúp tránh việc tệp bị sửa đổi ngoài ý muốn hoặc bị xóa nhầm."
         }
       ];
 
@@ -828,6 +948,7 @@
         el.scoreText.textContent = state.score + " / " + total;
         el.stateText.textContent = "Chưa trả lời";
 
+        el.progressBar.setAttribute("aria-valuemax", String(total));
         el.progressBar.setAttribute("aria-valuenow", String(state.currentIndex + 1));
         el.progressFill.style.width = (((state.currentIndex + 1) / total) * 100) + "%";
 
@@ -927,9 +1048,10 @@
       }
 
       function getResultMessage(score, total) {
+        const ratio = score / total;
         if (score === total) return "Xuất sắc! Bạn đã nắm rất vững các kỹ năng số cơ bản.";
-        if (score >= 8) return "Rất tốt! Bạn có nền tảng an toàn số và kiểm chứng thông tin vững vàng.";
-        if (score >= 5) return "Khá tốt! Hãy xem lại các câu chưa đúng để củng cố thêm kỹ năng.";
+        if (ratio >= 0.8) return "Rất tốt! Bạn có nền tảng an toàn số và kiểm chứng thông tin vững vàng.";
+        if (ratio >= 0.5) return "Khá tốt! Hãy xem lại các câu chưa đúng để củng cố thêm kỹ năng.";
         return "Bạn có thể thử lại để nắm chắc hơn các nguyên tắc an toàn và dùng AI có trách nhiệm.";
       }
 
